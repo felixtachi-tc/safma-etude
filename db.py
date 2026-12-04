@@ -6,6 +6,13 @@ load_dotenv()
 def get_conn():
     return psycopg2.connect(os.getenv("DATABASE_URL"), cursor_factory=psycopg2.extras.RealDictCursor)
 
+def init_db():
+    """Crée les tables si elles n'existent pas (idempotent)."""
+    path = os.path.join(os.path.dirname(__file__), "schema.sql")
+    conn = get_conn(); cur = conn.cursor()
+    cur.execute(open(path, encoding="utf-8").read())
+    conn.commit(); conn.close()
+
 def get_or_create_prospect(phone):
     """Retourne (entreprise, repondant). Crée si nouveau. Code entreprise = ENT- + phone"""
     conn = get_conn(); cur = conn.cursor()

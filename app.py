@@ -3,10 +3,11 @@ import os, requests
 from flask import Flask, request, jsonify
 from dotenv import load_dotenv
 from messages import MESSAGES, AUTRE_MAP
-from db import get_or_create_prospect, save_reponse, update_state, update_entreprise_field
+from db import init_db, get_or_create_prospect, save_reponse, update_state, update_entreprise_field
 
 load_dotenv()
 app = Flask(__name__)
+init_db()
 
 TOKEN = os.getenv("WHATSAPP_TOKEN")
 PHONE_ID = os.getenv("WHATSAPP_PHONE_ID")
@@ -221,4 +222,4 @@ def indicateurs():
     })
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=bool(os.getenv("FLASK_DEBUG")))
