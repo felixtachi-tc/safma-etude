@@ -1,0 +1,39 @@
+name: Avis sur SAFMA
+description: Partagez vos besoins et vos attentes concernant SAFMA.
+title: "Avis utilisateur : "
+body:
+  - type: textarea
+    id: activite
+    attributes:
+      label: Votre activité ou situation
+      description: Présentez brièvement votre activité ou le contexte dans lequel vous pourriez utiliser SAFMA.
+    validations:
+      required: true
+  - type: textarea
+    id: besoins
+    attributes:
+      label: Vos besoins
+      description: Quels besoins ou problèmes souhaiteriez-vous que SAFMA aide à résoudre ?
+    validations:
+      required: true
+  - type: textarea
+    id: attentes
+    attributes:
+      label: Vos attentes
+      description: Quelles fonctionnalités ou qualités seraient les plus utiles pour vous ?
+    validations:
+      required: true
+  - type: textarea
+    id: freins
+    attributes:
+      label: Questions ou freins éventuels
+      description: Y a-t-il des éléments qui pourraient vous empêcher d’utiliser SAFMA ?
+    validations:
+      required: false
+  - type: textarea
+    id: complement
+    attributes:
+      label: Autres remarques
+      description: Ajoutez tout autre commentaire utile.
+    validations:
+      required: false
