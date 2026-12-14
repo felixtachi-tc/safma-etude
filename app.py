@@ -1,6 +1,6 @@
 # app.py - Version Finale Questionnaire Etude Distribution
 import os, requests
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from dotenv import load_dotenv
 from messages import MESSAGES, AUTRE_MAP
 from db import init_db, get_or_create_prospect, save_reponse, update_state, update_entreprise_field
@@ -8,6 +8,7 @@ from db import init_db, get_or_create_prospect, save_reponse, update_state, upda
 load_dotenv()
 app = Flask(__name__)
 init_db()
+SITE_DIRECTORY = os.path.join(app.root_path, "site-vitrine")
 
 TOKEN = os.getenv("WHATSAPP_TOKEN")
 PHONE_ID = os.getenv("WHATSAPP_PHONE_ID")
@@ -63,6 +64,18 @@ AUTRE_NEXT = {
 }
 
 END_STATES = ["END_REFUS", "END_HORS_CIBLE", "END_NON_FACTURANT", "END_INCONNU_VERIFIER", "END_MERCI"]
+
+@app.route("/", methods=["GET"])
+def public_site():
+    return send_from_directory(SITE_DIRECTORY, "index.html")
+
+@app.route("/styles.css", methods=["GET"])
+def public_site_styles():
+    return send_from_directory(SITE_DIRECTORY, "styles.css")
+
+@app.route("/favicon.svg", methods=["GET"])
+def public_site_favicon():
+    return send_from_directory(SITE_DIRECTORY, "favicon.svg")
 
 def send_whatsapp(phone, state):
     msg = MESSAGES.get(state)
